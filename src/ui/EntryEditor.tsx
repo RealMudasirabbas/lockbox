@@ -1,5 +1,5 @@
 // Create or edit an entry. One form, fields depending on the kind.
-import { useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { toB64 } from '../core/bytes';
 import { type Entry, MAX_FILE_BYTES } from '../core/entries';
 import { parseTotp } from '../core/totp';
@@ -22,6 +22,22 @@ export function EntryEditor({ initial, isNew, clipboardSeconds, onSave, onCancel
   const [generator, setGenerator] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const set = (patch: Partial<Entry>) => setE((cur) => ({ ...cur, ...patch }) as Entry);
+  const dirty = JSON.stringify(e) !== JSON.stringify(initial) || tags !== initial.tags.join(', ');
+
+  /** Leave the form; if something was typed, ask first so a mis-tap doesn't lose it. */
+  const cancel = useCallback(() => {
+    if (dirty && !window.confirm('Discard your changes?')) return;
+    onCancel();
+  }, [dirty, onCancel]);
+
+  // Esc cancels too (unless a dialog such as the generator is open: Esc closes that first).
+  useEffect(() => {
+    const onKey = (ev: KeyboardEvent) => {
+      if (ev.key === 'Escape' && !document.querySelector('dialog[open]')) cancel();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [cancel]);
 
   async function submit(ev: React.FormEvent) {
     ev.preventDefault();
@@ -55,11 +71,12 @@ export function EntryEditor({ initial, isNew, clipboardSeconds, onSave, onCancel
 
   return (
     <form className="detail stack" onSubmit={submit} aria-label={isNew ? 'New entry' : 'Edit entry'}>
-      <header className="detail-head">
-        <button type="button" className="icon-btn back" aria-label="Cancel" onClick={onCancel}>
-          ←
-        </button>
+      {/* Pinned to the top while scrolling, on every screen size, so Cancel and Save are always reachable. */}
+      <header className="detail-head sticky">
         <h2>{isNew ? `New ${e.kind === 'login' ? 'login' : e.kind === 'note' ? 'secure note' : 'file'}` : 'Edit'}</h2>
+        <button type="button" className="secondary" onClick={cancel}>
+          Cancel
+        </button>
         <button className="primary" disabled={busy}>
           Save
         </button>

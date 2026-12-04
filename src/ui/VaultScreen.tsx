@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 import { blankEntry, domainOf, type Entry, type EntryKind, searchText } from '../core/entries';
 import { reusedPasswords, type Vault } from '../core/vault';
 import type { Settings } from '../settings';
-import { useToast } from './common';
+import { Dialog, useToast } from './common';
 import { EntryEditor } from './EntryEditor';
 import { EntryView } from './EntryView';
 import { GeneratorDialog } from './Generator';
@@ -152,8 +152,8 @@ export function VaultScreen({ vault, settings, onSettings, onLock, onErased }: {
       </section>
 
       {dialog === 'new' && (
-        <div className="sheet-backdrop" onClick={() => setDialog(null)}>
-          <div className="sheet" role="menu" aria-label="Add" onClick={(e) => e.stopPropagation()}>
+        <Dialog title="Add to the vault" onClose={() => setDialog(null)}>
+          <div className="choices" role="menu" aria-label="Add">
             {(
               [
                 ['login', '🔑 Login', 'Website or app password, with 2FA'],
@@ -174,7 +174,10 @@ export function VaultScreen({ vault, settings, onSettings, onLock, onErased }: {
               </button>
             ))}
           </div>
-        </div>
+          <button className="secondary" onClick={() => setDialog(null)}>
+            Cancel
+          </button>
+        </Dialog>
       )}
       {dialog === 'generator' && <GeneratorDialog onClose={() => setDialog(null)} clipboardSeconds={settings.clipboardSeconds} />}
       {dialog === 'security' && (

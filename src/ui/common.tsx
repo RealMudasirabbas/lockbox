@@ -134,7 +134,14 @@ export function Dialog({ title, onClose, children }: { title: string; onClose: (
     return () => d?.close();
   }, []);
   return (
-    <dialog ref={ref} className="dialog" onClose={onClose} aria-label={title}>
+    <dialog
+      ref={ref}
+      className="dialog"
+      onClose={onClose}
+      aria-label={title}
+      // a click on the dimmed area around the box (which is the <dialog> element itself) closes it
+      onClick={(e) => e.target === e.currentTarget && onClose()}
+    >
       <header>
         <h2>{title}</h2>
         <button type="button" className="icon-btn" aria-label="Close" onClick={onClose}>

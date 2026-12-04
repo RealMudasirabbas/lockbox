@@ -123,6 +123,7 @@ button:disabled { opacity: 0.5; cursor: default; }
 .detail { padding: 14px 16px 40px; max-width: 760px; }
 .detail-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
 .detail-head h2 { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.detail-head.sticky { position: sticky; top: 0; z-index: 2; background: var(--bg); margin: -14px -16px 12px; padding: 12px 16px; border-bottom: 1px solid var(--border); }
 .props { margin: 0; display: grid; gap: 4px; }
 .prop { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 8px 12px; }
 .prop dt { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
@@ -152,11 +153,10 @@ button:disabled { opacity: 0.5; cursor: default; }
 .score span { font-size: 0.8rem; color: var(--muted); }
 .score.bad b { color: var(--danger); }
 .plain-list { margin: 0; padding-left: 1.1rem; }
-.sheet-backdrop { position: fixed; inset: 0; background: rgba(10, 15, 30, 0.45); display: grid; align-items: end; justify-items: center; z-index: 10; }
-.sheet { background: var(--card); width: min(520px, 100%); border-radius: 18px 18px 0 0; padding: 12px; display: grid; gap: 6px; }
-.sheet button { display: grid; text-align: left; padding: 12px; border-radius: 12px; }
-.sheet button:hover { background: var(--accent-soft); }
-.sheet small { color: var(--muted); }
+.choices { display: grid; gap: 6px; }
+.choices button { display: grid; gap: 2px; text-align: left; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); }
+.choices button:hover, .choices button:focus-visible { background: var(--accent-soft); border-color: var(--accent-2); }
+.choices small { color: var(--muted); }
 code { background: var(--bg); padding: 1px 5px; border-radius: 5px; font-size: 0.85em; }
 
 .toasts { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); display: grid; gap: 6px; z-index: 100; width: max-content; max-width: calc(100vw - 32px); }
