@@ -131,7 +131,10 @@ export function Dialog({ title, onClose, children }: { title: string; onClose: (
   useEffect(() => {
     const d = ref.current;
     if (d && !d.open) d.showModal();
-    return () => d?.close();
+    // No d.close() on clean-up: calling it fires the "close" event, which would tell the parent the
+    // user dismissed the dialog. React (StrictMode, in development) runs this effect twice, so the
+    // dialog closed itself immediately. When the parent really removes the dialog, the browser takes
+    // it off the screen anyway.
   }, []);
   return (
     <dialog
